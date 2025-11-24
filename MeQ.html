@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MeQ (Math-Equation)</title>
+<link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+<div id="mainMenu">
+  <div class="flex-container">
+    <div class="left-section">
+      <h1 class="game-title" id="gameTitleElement">MeQ (เกมพัฒนาทักษะด้านคณิตศาสตร์)</h1> 
+      <div class="main-menu-buttons"> 
+        <button onclick="showGameMenu()">เล่น 🎮</button>
+        <button onclick="showCreditsPage()">เครดิต 👨‍👨‍👦‍👦</button>
+      </div>
+    </div>
+    <img src="MeQimages/logo2.png" alt="Logo" class="logo">
+  </div>
+</div>
+
+<div id="creditsPage" style="display:none;">
+  <h1>ผู้จัดทำ</h1>
+  <div class="credits-grid">
+    <div class="credits-item teacher-item">
+        <img src="MeQimages/dev5.png" alt="ครูที่ปรึกษา">
+        <br>
+        <b>อาจารย์ธีระพล พฤฒติกุล</b>
+        <br>
+        อาจารย์ผู้ให้คำปรึกษาและแนะนำแนวทางในการทำโครงงาน
+    </div>
+    
+    <div class="student-grid-group">
+        <div class="credits-item"><img src="MeQimages/dev1.png" alt=""><br>จิราธิป นุชนุ่ม ม.3/2 1<br>ผู้คิดค้นและออกแบบกติกาการเล่น</div>
+        <div class="credits-item"><img src="MeQimages/dev2.png" alt=""><br>นนท์ปวิธ โอภาส ม.3/2 6<br>ผู้เสนอแนวคิดเกี่ยวกับโครงงานนี้</div>
+        <div class="credits-item"><img src="MeQimages/dev3.png" alt=""><br>ภาณุวิชญ์ ตวงสุวรรณ ม.3/2 8<br>ผู้จัดสรรหาโจทย์ปัญหา</div>
+        <div class="credits-item"><img src="MeQimages/dev4.png" alt=""><br>อาทิภากร ทิพย์นพคุณ ม.3/2 15<br>ผู้ลงมือสร้างตัวการ์ดและบอร์ดเกม</div>
+    </div>
+  </div>
+  <button onclick="backToMenu()">กลับเมนู</button>
+</div>
+
+<div id="gameMenuPage" style="display:none;">
+  <div id="gameMenuContainer">
+    <h1>เลือกระดับความยาก</h1>
+    
+    <label for="difficulty">ระดับความยาก:</label><br>
+    <select id="difficulty" onchange="updateMaxQuestions()">
+      <option value="easy">ง่าย</option>
+      <option value="medium">ปานกลาง</option>
+      <option value="hard">ยาก</option>
+      <option value="mixed">สุ่ม</option>
+    </select>
+    <br>
+    
+    <label for="numQuestions">จำนวนคำถาม:</label><br>
+    <input type="number" id="numQuestions" value="3" oninput="updateMaxQuestions()"> 
+    <div id="errorMsg" class="error-message"></div>
+    <br>
+    
+    <div class="menu-buttons">
+      <button onclick="showGamePage()">เริ่มเกม</button>
+      <button onclick="backToMenu()">กลับเมนู</button>
+    </div>
+  </div>
+</div>
+
+<div id="gamePage" style="display:none;">
+  <div id="gameContainer">
+    <div id="progress">ข้อที่ 1/3</div>
+    <div id="timer">เวลา: 03:00</div>
+    <div id="question"><img id="questionImg" src=""></div>
+    <div id="answer" style="display:none;"><img id="answerImg" src=""></div>
+    <div id="controls">
+      <button id="showAnswerBtn" onclick="showAnswer()">ดูเฉลย</button>
+      <button id="nextBtn" onclick="nextQuestion()" style="display:none;">ไปโจทย์ถัดไป</button>
+      <button onclick="backToMenu()">กลับเมนู</button>
+    </div>
+  </div>
+</div>
+
+<script src="dist/script.js?v=8"></script>
+</body>
+</html>

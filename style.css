@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap');
+
+body { 
+  font-family: "Kanit", sans-serif;
+  margin:0;
+  padding:0; 
+  background: linear-gradient(135deg, #1e1e1e, #2d2d2d); 
+  color:#e0e0e0; 
+  transition:0.5s;
+}
+
+/* ---------------------------------------------------- */
+/* --- ส่วนหน้าเมนูหลัก (#mainMenu) --- */
+/* ---------------------------------------------------- */
+
+.flex-container { 
+  display:flex; 
+  align-items:center; 
+  justify-content:space-between; 
+  padding:40px 80px; 
+  flex-wrap:wrap;
+}
+
+/* ด้านซ้าย = ชื่อเกม + ปุ่ม */
+.left-section {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:20px;
+  max-width:50%;
+  /* **สำคัญ (ท่าไม้ตาย):** ป้องกันไม่ให้ Flex container นี้ถูกย่อ 
+     เพื่อให้ความกว้างถูกกำหนดโดยเนื้อหาภายใน (ชื่อเกม) */
+  flex-shrink: 0; 
+}
+
+/* **กฎสำคัญ: บังคับให้ชื่อเกมเป็นตัวกำหนดความกว้างสูงสุด** */
+#gameTitleElement {
+  font-size: 2.2em;
+  margin: 0;
+  /* ทำให้ H1 แคบตามเนื้อหาจริง ๆ */
+  width: fit-content; 
+  max-width: 100%; 
+}
+
+/* **สำหรับปุ่มในหน้าหลัก: แนวตั้งและยาวเต็มที่** */
+.main-menu-buttons {
+    display: flex;
+    flex-direction: column; /* เรียงแนวตั้ง */
+    gap: 15px; /* ระยะห่างแนวตั้ง */
+    /* บังคับให้ container ปุ่มกว้างเท่ากับ h1 (ซึ่งตอนนี้แคบและเป็นตัวกำหนดความกว้างแล้ว) */
+    width: 100%; 
+}
+
+/* **บังคับให้ปุ่ม "เล่น" และ "เครดิต" ขยายเต็มความกว้าง (100% ของ .main-menu-buttons)** */
+.main-menu-buttons button {
+    width: 100%; 
+}
+
+/* ปุ่มเมนูทั่วไป (สำหรับหน้า Credits, Game Menu, Game Page) */
+.menu-buttons { 
+  display:flex; 
+  flex-direction:row; /* **ค่าเริ่มต้น: ปุ่มอื่น ๆ เรียงแนวนอน** */
+  gap:40px; 
+  justify-content: center; /* จัดกึ่งกลางกลุ่มปุ่มในแนวนอน */
+}
+
+button { 
+  /* **สำคัญ:** ไม่มี width: 100% ในกฎทั่วไป เพื่อให้ปุ่มอื่นยาวตามเนื้อหา */
+  padding:16px 30px; 
+  font-size:20px; 
+  border-radius:15px; 
+  border:none; 
+  background-color:#000000; 
+  color:white; 
+  cursor:pointer; 
+  transition:0.25s; 
+  font-family: "Kanit", sans-serif;
+  font-weight: 500;
+}
+
+button:hover { 
+  background-color:#333333; 
+  transform: scale(1.05); 
+}
+
+/* โลโก้ด้านขวา */
+img.logo { 
+  width:350px; 
+  border-radius:20px; 
+  box-shadow:0 4px 10px rgba(0,0,0,0.5);
+}
+
+/* ---------------------------------------------------- */
+/* --- ส่วนหน้าเครดิต --- */
+/* ---------------------------------------------------- */
+
+/* เครดิต - แบ่งเป็น 2 คอลัมน์หลัก: ครูที่ปรึกษา (ซ้าย) และ นักเรียน (ขวา) */
+.credits-grid { 
+  display:grid; 
+  grid-template-columns: 1fr 2fr; 
+  gap: 30px; 
+  align-items: center; 
+  max-width: 900px; 
+  margin: 20px auto; 
+  padding: 0 20px;
+}
+.credits-item { text-align:center; }
+.credits-item img { 
+  width:140px; 
+  border-radius:50%; 
+  box-shadow:0 3px 10px rgba(0,0,0,0.5); 
+  margin-bottom:8px; 
+}
+
+/* สไตล์เฉพาะสำหรับ ครูที่ปรึกษา (อยู่ในคอลัมน์ซ้ายสุดตรงกลาง) */
+.teacher-item {
+    text-align: center;
+}
+
+/* สไตล์สำหรับกลุ่มนักเรียน (จัดเป็น 2x2 ในคอลัมน์ขวา) */
+.student-grid-group {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 30px;
+    align-items: start;
+    justify-items: center;
+    padding: 10px; 
+}
+
+#creditsPage h1 {
+  text-align: center;
+  margin-top: 30px;
+}
+
+/* ---------------------------------------------------- */
+/* --- ส่วนเมนูเกม --- */
+/* ---------------------------------------------------- */
+
+/* เมนูเกม - จัดวางเดิม */
+#gameMenuContainer { 
+  max-width:500px; 
+  margin:50px auto; 
+  text-align:center; 
+}
+
+/* Input/Select - จัดวางเดิม */
+select, input[type="number"] { 
+  font-size:20px; 
+  padding:8px 12px; 
+  margin:10px 0; 
+  border-radius:10px; 
+  border:2px solid #555; 
+  background-color: #383838; 
+  color: #e0e0e0; 
+  transition:0.3s; 
+}
+select:hover, input:hover { 
+  border-color:#000000; 
+}
+
+/* ข้อความ Error */
+.error-message {
+  color: #ff3333; 
+  font-size: 0.9em;
+  margin-top: 5px;
+  font-weight: 500;
+  min-height: 20px; 
+  display: block; 
+}
+
+/* ---------------------------------------------------- */
+/* --- ส่วนหน้าเกม --- */
+/* ---------------------------------------------------- */
+
+#gameContainer { 
+  max-width:700px; 
+  margin:30px auto; 
+  text-align:center; 
+}
+#gameContainer img { 
+  max-width:100%; 
+  max-height:400px; 
+  border-radius:15px; 
+  box-shadow:0 4px 10px rgba(0,0,0,0.3); 
+  background:#383838; 
+  padding:15px; 
+  transition:0.5s; 
+}
+
+#progress, #timer { 
+  font-size:22px; 
+  margin:15px 0; 
+  font-weight:bold; 
+}

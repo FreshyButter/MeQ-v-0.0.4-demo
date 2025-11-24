@@ -1,0 +1,19 @@
+{
+  "name": "meq-math-game",
+  "version": "1.0.0",
+  "description": "Math-Equation Game with TypeScript",
+  "main": "script.ts",
+  "scripts": {
+    "build": "tsc",
+    "start": "tsc --watch"
+  },
+  "keywords": [
+    "typescript",
+    "game"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "typescript": "3.8.3"
+  }
+}
